@@ -1,0 +1,39 @@
+workspaces:
+  - name: Personal
+    order: 1
+    services:
+      - name: Github
+        order: -100
+      - name: Gitlab
+        order: -100
+      - name: Gitea
+        order: -100
+      - name: Mattermost
+        order: -100
+      - name: ChatGPT
+        order: -100
+  - name: Project
+    order: 2
+    services:
+      - name: Affine
+        order: 1
+      - name: Anytype
+        order: 2
+      - name: YouTrack
+        order: 3
+  - name: Work
+    order: 3
+    services:
+      - name: Gitlab
+        order: 1
+      - name: Microshit Teams
+        order: 2
+      - name: Slack
+        order: 3
+      - name: Jira
+        order: 4
+      - name: Microshit Copilot
+        order: 5
+  - name: Janitorial
+    order: 4
+    services: {} # Order is not handled for this workspace.

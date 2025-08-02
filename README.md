@@ -19,6 +19,7 @@ Featured in https://github.com/ferdium/ferdium-app/issues/146.
 - [x] Fix workspace removing most services when running script right after adding a new service <= service likely wasn't added explicitly to this workspace, but only created from within that workspace
 - [x] Make `-1` ordinal, so the order in which the YAML array is written takes precedence and one doesn't have to manually re-calculate the ordinals over and over
 - [ ] Apply order to "All Services" (no workspace), as well. => `stor import -f server.sqlite | query db $"SELECT * FROM services" | get settings | each { || from json } | select --ignore-errors recipeId isEnabled name order customUrl | sort-by order`
+- [ ] Generate configuration YAML from current state of `server.sqlite`
 
 ## License
 Copyright © 2025  Akito <the@akito.ooo>

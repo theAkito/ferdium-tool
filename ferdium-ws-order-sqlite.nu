@@ -264,7 +264,7 @@ def main [
   let path_ferdium_default = if (((sys host).name == "Windows") and ($path | is-empty)) {
     $env.APPDATA | path join Ferdium
   } else if (((sys host).name | str ends-with "Linux") and ($path | is-empty)) {
-    $env | get --ignore-errors XDG_CONFIG_HOME | default "~/.config/" | path join ferdium
+    $env | get --optional XDG_CONFIG_HOME | default "~/.config/" | path join ferdium
   } else {
     $path
   }

@@ -34,6 +34,7 @@ def get_workspace_services_out_of_order_distinct [ truly: bool ]: any -> any {
 }
 
 def set_ws_order [
+  path_config: path
   path_ferdium: path
   execute: bool # Actually apply the new order to the local Ferdium SQLite database, instead of only dry running to display changes.
 ] {
@@ -43,7 +44,7 @@ def set_ws_order [
   let path_sqlite_bak = ($path_sqlite_bak_dir | path join $"server.sqlite_(date now | format date '%Y%m%d_%H%M%S')")
 
   # Get specified Workspaces to modify
-  let workspaces = (open ferdium_tool_input/order.yaml | get workspaces)
+  let workspaces = (open $path_config | get workspaces)
 
   ## Sanity Checks
   # Check if Workspace Order is unique
@@ -258,8 +259,9 @@ def set_ws_order [
 # to actually modify the Ferdium database.
 # The script backs up the database before each modification, when running with the `--execute` flag.
 def main [
-  path?: path # Provide custom path to Ferdium configuration directory. Linux Default: ~/.config/ferdium/ Windows Default: C:\Users\<username>\AppData\Roaming\Ferdium ($env.APPDATA\Ferdium)
-  --execute   # Actually apply the new order to the local Ferdium SQLite database, instead of only dry running to display changes.
+  path?: path    # Provide custom path to Ferdium configuration directory. Linux Default: ~/.config/ferdium/ Windows Default: C:\Users\<username>\AppData\Roaming\Ferdium ($env.APPDATA\Ferdium)
+  --config: path # Provide custom path to `order.yaml`.
+  --execute      # Actually apply the new order to the local Ferdium SQLite database, instead of only dry running to display changes.
 ] {
   let path_ferdium_default = if (((sys host).name == "Windows") and ($path | is-empty)) {
     $env.APPDATA | path join Ferdium
@@ -268,8 +270,14 @@ def main [
   } else {
     $path
   }
+
+  let config_path = match $config {
+    null => "ferdium_tool_input/order.yaml"
+    _ => $config
+  }
+
   let path_ferdium = ($path | default $path_ferdium_default)
-  set_ws_order $path_ferdium $execute
+  set_ws_order $config_path $path_ferdium $execute
   | get workspaces
   | select id workspaceId name services
   | update cells --columns [ services ] { from json }
